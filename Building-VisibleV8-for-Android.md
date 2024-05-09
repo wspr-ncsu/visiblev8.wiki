@@ -61,19 +61,3 @@ This concludes the second step for building chromium. We will now apply the patc
 2. Lastly, run the build command from ```path/to/vv8/src/```:
 
    ```autoninja -C out/Default chrome_public_apk```
-
-
-
-
-
-
-
-# Capturing the logs from TCP-stream
-
-
-
-Since the VisibleV8 team has still not figured out how to save VisibleV8 logs inside Android, the only viable alternative was to send the logs through a TCP stream to a dedicated listener. Fortunately, a patch-set has already been created that uses this mechanism and can be found [here](https://github.com/wspr-ncsu/visiblev8/tree/sandy-netlog/patches/c1e1dff6f551c4aab857). Apply this patch-set using the Step 3 of the previous section (make sure the versions are compatible). Before building it, also make sure you have set the following variables: ``VV8_LOG_HOST`` and ``VV8_LOG_PORT`` inside ``path/to/vv8/src/v8/src/runtime/runtime-test.cc``. These variables describe the IP and Port of your dedicate listener. Once these have been set, you can then build VV8.
-
-
-
-Once the build command has completed successfully, you should be able to find the ``apk`` file inside the ``path/to/vv8/out/`` directory. Install it on the Android device. Each website that you load now will be logged by the tracing logic of VisibleV8. In order to capture it, have a dedicated listener on that port that you have specified earlier. You should start seeing the logs.
